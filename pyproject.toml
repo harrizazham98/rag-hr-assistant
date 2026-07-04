@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-hr-assistant-blueprint"
+version = "0.1.0"
+description = "Architecture blueprint for an enterprise RAG assistant: LlamaIndex + Qdrant + Gemini + Streamlit, with role-aware answers, bilingual support, and human escalation."
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.5",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "llama-index-core>=0.12",
+    "llama-index-llms-google-genai>=0.2",
+    "llama-index-embeddings-google-genai>=0.2",
+    "llama-index-vector-stores-qdrant>=0.4",
+    "qdrant-client>=1.9",
+    "filelock>=3.13",
+    "streamlit>=1.38",
+]
+
+[project.optional-dependencies]
+# Only needed if SECRETS_BACKEND=keyvault or ENABLE_SSO=true.
+azure = [
+    "azure-identity>=1.15",
+    "azure-keyvault-secrets>=4.7",
+    "msal>=1.28",
+]
+# Only needed to ingest PDFs (LlamaParse); markdown/txt ingestion works without it.
+parse = [
+    "llama-cloud-services>=0.2",
+]
+test = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.setuptools.packages.find]
+include = ["rag_engine*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "golden: end-to-end golden-set regression tests (slow)",
+]
