@@ -12,6 +12,9 @@ doesn't cover the question.
 > HR documents in [`sample_data/`](sample_data/). The architecture, code
 > patterns, and feature set here are representative of the real,
 > currently-deployed system.
+>
+> This repo is shared as **proof of work for portfolio purposes** — the code
+> is viewable but not licensed for reuse. See [License](#license).
 
 ## Why this exists
 
@@ -130,4 +133,6 @@ default rather than faked.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+All rights reserved — published for portfolio/demonstration purposes only.
+See [LICENSE](LICENSE); this is not an open-source license and does not
+grant permission to reuse, copy, or redistribute the code.
