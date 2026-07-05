@@ -12,6 +12,18 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 
+@pytest.fixture(autouse=True)
+def isolate_from_local_dotenv(tmp_path, monkeypatch):
+    """Run every test from an empty directory.
+
+    EngineSettings and EnvSecretsProvider both read a `.env` file from the
+    current working directory. Without this, a developer's real local `.env`
+    (e.g. containing a blank TENANT_ID=) would leak into config default
+    assertions and make tests depend on machine-specific state.
+    """
+    monkeypatch.chdir(tmp_path)
+
+
 @pytest.fixture
 def env_vars(monkeypatch):
     """Minimal valid environment for EngineSettings construction."""

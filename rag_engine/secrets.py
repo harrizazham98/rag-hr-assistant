@@ -37,6 +37,13 @@ class SecretsProvider(Protocol):
 class EnvSecretsProvider:
     """Local-dev provider — reads straight from environment variables / `.env`."""
 
+    def __init__(self) -> None:
+        from dotenv import load_dotenv
+
+        # Populates os.environ from a .env file in the working directory, if
+        # present, without overriding variables already set in the shell.
+        load_dotenv()
+
     def get(self, name: str, required: bool = True) -> Optional[str]:
         value = os.getenv(name)
         if required and not value:
