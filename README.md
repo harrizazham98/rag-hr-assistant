@@ -16,6 +16,10 @@ doesn't cover the question.
 > This repo is shared as **proof of work for portfolio purposes** — the code
 > is viewable but not licensed for reuse. See [License](#license).
 
+## Screenshot
+
+![AskHR chat UI showing the demo profile sidebar and a fresh conversation](docs/app_sample.png)
+
 ## Why this exists
 
 Most "RAG chatbot" demos stop at "embed some PDFs, ask a question." Running
