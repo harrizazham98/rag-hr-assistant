@@ -92,7 +92,7 @@ Requires Python 3.10+ and a [Google AI Studio API key](https://aistudio.google.c
 
 ```bash
 git clone <this-repo>
-cd rag-hr-assistant-blueprint
+cd rag-hr-assistant
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
 
